@@ -1,0 +1,444 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium Luxury Palette */
+    --background: 40 20% 98%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    /* Warm Gold as Primary */
+    --primary: 38 55% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 15% 95%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 40 10% 94%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 38 55% 95%;
+    --accent-foreground: 38 55% 35%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 40 10% 90%;
+    --input: 40 10% 90%;
+    --ring: 38 55% 60%;
+
+    --radius: 0.25rem;
+
+    --notice: 45 100% 51%;
+    --notice-foreground: 45 100% 20%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 38 55% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 55% 95%;
+    --sidebar-accent-foreground: 38 55% 35%;
+    --sidebar-border: 40 10% 90%;
+    --sidebar-ring: 38 55% 60%;
+
+    /* Premium Colors */
+    --gold: 38 55% 60%;
+    --gold-light: 38 55% 75%;
+    --gold-dark: 38 55% 45%;
+    --charcoal: 0 0% 12%;
+    --cream: 40 20% 98%;
+    --warm-gray: 30 5% 45%;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 40 20% 95%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 40 20% 95%;
+
+    --primary: 38 55% 60%;
+    --primary-foreground: 0 0% 6%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 38 55% 15%;
+    --accent-foreground: 38 55% 70%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 38 55% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Elegant selection */
+  ::selection {
+    background-color: hsl(38 55% 60% / 0.3);
+    color: hsl(0 0% 9%);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(40 20% 98%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(38 55% 70%);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(38 55% 60%);
+  }
+}
+
+@layer components {
+  /* Glass effects - subtle luxury */
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl border border-white/40;
+  }
+
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-xl border border-[hsl(40_10%_90%)] shadow-sm;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    @apply shadow-lg border-[hsl(38_55%_80%)];
+    transform: translateY(-2px);
+  }
+
+  /* Premium text gradients */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[hsl(38_55%_50%)] via-[hsl(38_55%_65%)] to-[hsl(38_55%_50%)] bg-clip-text text-transparent;
+  }
+
+  .gradient-text-subtle {
+    @apply bg-gradient-to-r from-[hsl(0_0%_20%)] to-[hsl(0_0%_35%)] bg-clip-text text-transparent;
+  }
+
+  /* Background gradients */
+  .gradient-bg {
+    @apply bg-gradient-to-br from-[hsl(40_20%_98%)] via-white to-[hsl(40_15%_96%)];
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-r from-[hsl(38_55%_55%)] to-[hsl(38_55%_65%)];
+  }
+
+  .gradient-dark {
+    @apply bg-gradient-to-br from-[hsl(0_0%_8%)] via-[hsl(0_0%_12%)] to-[hsl(0_0%_8%)];
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    @apply transition-all duration-500;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    @apply shadow-xl;
+  }
+
+  /* Premium button styles */
+  .btn-luxury {
+    @apply relative overflow-hidden px-8 py-3 font-medium tracking-wider uppercase text-sm;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-luxury:hover::before {
+    left: 100%;
+  }
+
+  .btn-gold {
+    @apply btn-luxury bg-[hsl(38_55%_60%)] text-white border-0;
+  }
+
+  .btn-gold:hover {
+    @apply bg-[hsl(38_55%_50%)] shadow-lg;
+    box-shadow: 0 8px 30px hsl(38 55% 60% / 0.3);
+  }
+
+  .btn-outline-dark {
+    @apply btn-luxury bg-transparent text-[hsl(0_0%_12%)] border border-[hsl(0_0%_12%)];
+  }
+
+  .btn-outline-dark:hover {
+    @apply bg-[hsl(0_0%_12%)] text-white;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-20 md:py-32;
+  }
+
+  /* Premium card */
+  .premium-card {
+    @apply bg-white border border-[hsl(40_10%_92%)] rounded-sm overflow-hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .premium-card:hover {
+    @apply border-[hsl(38_55%_75%)] shadow-2xl;
+    transform: translateY(-8px);
+  }
+
+  /* Product image container */
+  .product-image-container {
+    @apply relative overflow-hidden bg-[hsl(40_15%_96%)];
+  }
+
+  .product-image-container img {
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .product-image-container:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Elegant divider */
+  .divider-elegant {
+    @apply relative flex items-center justify-center my-12;
+  }
+
+  .divider-elegant::before,
+  .divider-elegant::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r;
+  }
+
+  .divider-elegant::before {
+    background: linear-gradient(to right, transparent, hsl(38 55% 70%));
+  }
+
+  .divider-elegant::after {
+    background: linear-gradient(to left, transparent, hsl(38 55% 70%));
+  }
+
+  .divider-elegant span {
+    @apply px-6 text-[hsl(38_55%_60%)] text-sm tracking-[0.3em] uppercase;
+  }
+
+  /* Hero text animation */
+  .hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+  }
+
+  /* Marquee effect */
+  .marquee-container {
+    @apply overflow-hidden whitespace-nowrap;
+  }
+
+  .marquee {
+    display: inline-block;
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer utilities {
+  /* Premium animations */
+  .animate-fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-reveal {
+    animation: reveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background: linear-gradient(90deg,
+      hsl(40 20% 98%) 0%,
+      hsl(38 55% 90%) 50%,
+      hsl(40 20% 98%) 100%);
+    background-size: 200% 100%;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+
+  /* Stagger delays for reveal animations */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tracking-luxury {
+    letter-spacing: 0.2em;
+  }
+
+  /* Grain texture overlay */
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* Image reveal effect */
+  .image-reveal {
+    @apply relative overflow-hidden;
+  }
+
+  .image-reveal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: hsl(38 55% 60%);
+    transform: translateX(-101%);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+  }
+
+  .image-reveal:hover::before {
+    transform: translateX(101%);
+  }
+}
